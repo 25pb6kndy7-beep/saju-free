@@ -319,6 +319,63 @@ body.noai .aibox,body.noai #wai-box,body.noai [data-act=tai],body.noai #aib,body
 .tbanner{background:#2a2058;color:#f4bd7a;text-align:center;font-size:.78rem;padding:6px 10px;letter-spacing:0}
 nav{z-index:10}
 @media print{body.printing #pbody,body.printing #pbody *{visibility:visible}body.printing #pbody{position:absolute;left:0;top:0;width:100%}}
+
+/* ===== 책 넘김 (내 풀이) ===== */
+.book{position:relative;perspective:1700px;padding:0;overflow:hidden;border-radius:6px 18px 18px 6px;border:1px solid var(--line);
+ background:linear-gradient(90deg,rgba(60,40,10,.10),rgba(60,40,10,0) 14px),var(--card);box-shadow:0 14px 34px #2a21401f,inset 6px 0 0 #a07a3822}
+.book>.bkp,.book>.rp:not(.bkp){display:none}
+.book>.bkp{padding:22px 18px 26px;background:var(--card)}
+.book>.bkp.on{display:block}
+.book>.bkp.out,.book>.bkp.in{position:absolute;left:0;right:0;top:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.book>.bkp.out.fwd{z-index:4;animation:bkAway .56s cubic-bezier(.5,.05,.7,.4) forwards}
+.book>.bkp.in{z-index:4;animation:bkBack .56s cubic-bezier(.3,.6,.4,1) both}
+@keyframes bkAway{0%{transform:rotateY(0);filter:brightness(1)}100%{transform:rotateY(-100deg);filter:brightness(.78);opacity:.2}}
+@keyframes bkBack{0%{transform:rotateY(-100deg);filter:brightness(.78);opacity:.2}100%{transform:rotateY(0);filter:brightness(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.book>.bkp.out.fwd{animation:bkFade .2s forwards}.book>.bkp.in{animation:bkFadeIn .2s both}
+ @keyframes bkFade{to{opacity:0}}@keyframes bkFadeIn{from{opacity:0}}}
+.book>.rp{counter-increment:none;padding:22px 18px 26px}
+.book>.rp+.rp::before{display:none}
+.book>.rp>h2::before{content:attr(data-n)}
+.book>.bkcover{text-align:center;min-height:min(62vh,520px);display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+ background:linear-gradient(165deg,#19143d,#46306c);color:#f6ecd9;box-shadow:inset 0 0 0 6px #1d1740,inset 0 0 0 7px #f4bd7a55}
+.book>.bkcover.on{display:flex}
+.book>.bkcover.out,.book>.bkcover.in{display:flex}
+.bkcover small{letter-spacing:.14em;color:#d9d3ee;font-size:.78rem}
+.bkcover h1{font:700 1.9rem/1.35 "Gowun Batang",serif;color:#f4bd7a;margin:14px 8px 4px}
+.bkcover p{margin:2px 0;color:#d9d3ee;font-size:.92rem}
+.bkcover .bkorn{color:#f4bd7a;letter-spacing:.6em;margin-top:18px;font-size:.9rem}
+.bktoc h2{margin:0 0 4px}
+.bktoc ol{list-style:none;margin:8px 0 0;padding:0}
+.bktoc li{display:flex;gap:10px;align-items:baseline;padding:11px 4px;border-bottom:1px dashed var(--line);cursor:pointer;line-height:1.5}
+.bktoc li:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.bktoc li i{font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--gold2);font-style:normal;min-width:1.8em}
+.bktoc li span{flex:1}.bktoc li em{font-style:normal;font-size:.76rem;color:var(--sub)}
+.bktoc li.pend{cursor:default;color:var(--sub)}
+#bknav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+ margin:12px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 24px #2a214022}
+#bknav .bkb{width:auto;min-width:78px;margin:0;padding:9px 12px;border-radius:10px;font-weight:700;font-size:.88rem;background:var(--ink);color:var(--card);border:0}
+#bknav .bkb:disabled{opacity:.35;cursor:default}
+#bknav .bkc{text-align:center;font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums}
+#bknav .bkc b{color:var(--ink);font-size:.98rem}
+#bknav .bkc i{display:block;height:4px;border-radius:4px;background:var(--line);margin:6px 8px 0;overflow:hidden}
+#bknav .bkc u{display:block;height:100%;background:linear-gradient(90deg,#e9a56c,#a07a38);border-radius:4px;transition:width .4s}
+@media print{
+ body.printing .book{perspective:none;box-shadow:none;background:none;border:0;min-height:0!important;overflow:visible}
+ body.printing .book>.bkp,body.printing .book>.rp:not(.bkp){display:block!important;position:static!important;animation:none!important;transform:none!important;opacity:1!important;filter:none!important;break-after:page;page-break-after:always;padding:8px 0}
+ body.printing .book>.bkp:last-child{break-after:auto;page-break-after:auto}
+ body.printing .book>#lvc:empty{display:none!important}
+ body.printing .book>.bkcover{display:block!important;background:none;box-shadow:none;color:#000;min-height:0;padding:80px 0;text-align:center}
+ body.printing .bkcover h1,body.printing .bkcover small,body.printing .bkcover p,body.printing .bkcover .bkorn{color:#000}
+ body.printing #bknav{display:none!important}
+}
+
+/* 책 넘김: 시험판(#rep, #pbody)에서 쓰는 표지·목차 보정 */
+.book>.bkcover{margin:0;border-radius:0;border:0}
+.book>.bkcover>h2::before{content:none}
+.book>.bkcover h1{font-size:2.6rem}
+.book>.rp.bkcover .pg{display:none}
+.book>.bktoc .sub{margin:0 0 6px}
+@media print{body.printing .book>.bktoc li{padding:5px 4px}body.printing .book>.bktoc{padding-top:0!important}}
 </style>
 </head>
 <body>
@@ -1301,6 +1358,107 @@ function paint(box,text){
   });
  });
 }
+
+/* ===== 책 넘김: 풀이를 한 쪽씩 넘겨 보기 ===== */
+const BK={r:null,tt:null,curEl:null,total:0,expect:0,t:0,bound:false};
+function bkPages(){const r=BK.r;if(!r||!r.isConnected)return [];return [...r.children].filter(e=>e.classList.contains('bkp')&&!(e.id=='lvc'&&!e.childElementCount))}
+function bkWire(r){
+ const nav=document.createElement('div');nav.id='bknav';
+ nav.innerHTML='<button type="button" class="bkb" id="bkp" aria-label="이전 쪽">‹ 이전</button><div class="bkc" role="status" aria-live="off"><b id="bkn">1</b> / <span id="bkt">1</span><i><u id="bku"></u></i></div><button type="button" class="bkb" id="bkx" aria-label="다음 쪽">다음 ›</button>';
+ r.after(nav);
+ $('bkp').onclick=()=>bkStep(-1);$('bkx').onclick=()=>bkStep(1);
+ r.querySelector('.bktoc ol').addEventListener('click',e=>{const li=e.target.closest('li[data-go]');if(li)bkGoEl($(li.dataset.go))});
+ r.querySelector('.bktoc ol').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const li=e.target.closest('li[data-go]');if(li){e.preventDefault();bkGoEl($(li.dataset.go))}}});
+ let sx=0,sy=0,st=0;
+ r.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+ r.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Date.now()-st<900&&Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.5)bkStep(dx<0?1:-1)},{passive:true});
+ if(!BK.bound){BK.bound=true;document.addEventListener('keydown',e=>{
+  const rr=BK.r;if(!rr||!rr.isConnected||!rr.classList.contains('book'))return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;
+  if(e.key=='ArrowRight'){bkStep(1)}else if(e.key=='ArrowLeft'){bkStep(-1)}})}
+ bkSync();
+}
+function bkInit(id){
+ const r=$('lvr'),c=$('lvc');if(!r||!c)return;
+ BK.r=r;BK.tt=null;{const o=$('bknav');if(o)o.remove()}
+ BK.curEl=null;BK.total=0;BK.expect=0;clearTimeout(BK.t);
+ r.classList.add('book');
+ const p=PBY[id]||{},o=OINFO[id]||{};
+ const cv=document.createElement('section');cv.className='bkp bkcover';
+ const sm=document.createElement('small');sm.textContent=SITE+(p.t?' · '+p.t+' 선생님':'');
+ const h1=document.createElement('h1');h1.textContent=p.title||'내 풀이';
+ cv.append(sm,h1);
+ if(o.birth){const b=document.createElement('p');b.textContent=o.birth+' 출생';cv.append(b)}
+ const d=document.createElement('p');d.className='sub';d.textContent='작성일 '+(o.paidAt?new Date(o.paidAt+324e5).toISOString().slice(0,10):kst(0));cv.append(d);
+ const orn=document.createElement('div');orn.className='bkorn';orn.textContent='✦ ✦ ✦';cv.append(orn);
+ const toc=document.createElement('section');toc.className='bkp bktoc';toc.innerHTML='<h2>목차</h2><p class="sub">풀이가 한 쪽씩 쓰여요. 제목을 누르면 그 쪽으로 가요.</p><ol></ol>';
+ c.classList.add('bkp','bkglance');
+ r.append(cv,toc,c);
+ bkWire(r);
+}
+function bkSync(total){
+ const r=BK.r;if(!r||!r.isConnected||!r.classList.contains('book'))return;
+ const secs=[...r.children].filter(e=>e.classList.contains('rp')&&!e.classList.contains('bkcover')&&!e.classList.contains('bktoc'));
+ secs.forEach((s,i)=>{s.classList.add('bkp');if(!s.id)s.id='bks'+i;const h=s.firstElementChild;if(h&&h.tagName=='H2')h.dataset.n=String(i+1).padStart(2,'0')});
+ if(total!=null)BK.total=total;
+ const lvc=$('lvc'),front=2+(lvc&&lvc.childElementCount?1:0);
+ BK.expect=front+Math.max(BK.total,secs.length);
+ const ol=r.querySelector('.bktoc ol');
+ if(ol){ol.textContent='';const ps=bkPages();
+  secs.forEach((s,i)=>{const li=document.createElement('li');li.tabIndex=0;li.setAttribute('role','button');li.dataset.go=s.id;
+   const n=document.createElement('i');n.textContent=String(i+1).padStart(2,'0');
+   const t=document.createElement('span'),hh=s.querySelector('h2,h3');t.textContent=(BK.tt&&BK.tt[i])||(hh?hh.textContent:'');
+   const pg=document.createElement('em');pg.textContent=(ps.indexOf(s)+1)+'쪽';
+   li.append(n,t,pg);ol.append(li)});
+  if(secs.length<BK.total){const li=document.createElement('li');li.className='pend';li.textContent='… 나머지 '+(BK.total-secs.length)+'쪽을 쓰고 있어요';ol.append(li)}}
+ if(!BK.curEl||!bkPages().includes(BK.curEl))bkGoEl(bkPages()[0],true);
+ bkUI();
+}
+function bkUI(){
+ const ps=bkPages(),i=Math.max(0,ps.indexOf(BK.curEl)),tot=Math.max(BK.expect,ps.length,1);
+ const a=$('bkn'),b=$('bkt'),u=$('bku'),pv=$('bkp'),nx=$('bkx');if(!a)return;
+ a.textContent=i+1;b.textContent=tot;u.style.width=Math.round((i+1)/tot*100)+'%';
+ pv.disabled=i<=0;
+ const last=i>=ps.length-1;nx.disabled=last;
+ nx.textContent=!last?'다음 ›':(ps.length<tot?'쓰는 중…':'끝')}
+function bkStep(d){const ps=bkPages(),i=ps.indexOf(BK.curEl);if(i<0)return;const n=i+d;if(n<0||n>=ps.length)return;bkGoEl(ps[n])}
+function bkGoEl(nw,instant){
+ const R=BK.r,ps=bkPages();if(!R||!nw||!ps.length)return;
+ const old=BK.curEl&&ps.includes(BK.curEl)?BK.curEl:null;
+ if(old===nw){bkUI();return}
+ clearTimeout(BK.t);
+ ps.forEach(p=>p.classList.remove('out','in','fwd'));
+ BK.curEl=nw;
+ const fin=()=>{ps.forEach(p=>{if(p!==nw)p.classList.remove('on');p.classList.remove('out','in','fwd')});R.style.minHeight=''};
+ if(!old||instant){ps.forEach(p=>p.classList.remove('on'));nw.classList.add('on');R.style.minHeight=''}
+ else{
+  const fwd=ps.indexOf(nw)>ps.indexOf(old);
+  ps.forEach(p=>{if(p!==old&&p!==nw)p.classList.remove('on')});
+  R.style.minHeight=old.offsetHeight+'px';
+  if(fwd){old.classList.add('on','out','fwd');nw.classList.add('on')}
+  else{old.classList.add('on','out');nw.classList.add('on','in')}
+  BK.t=setTimeout(fin,600);
+  const y=R.getBoundingClientRect().top+window.scrollY-10;if(window.scrollY>y)window.scrollTo(0,Math.max(0,y));
+ }
+ bkUI();
+}
+
+/* 시험판: 이미 그려진 #rep(프리미엄 리포트) · #pbody(구매한 풀이)를 같은 방식으로 넘겨 보기 */
+function bkStatic(r){
+ if(!r||!r.isConnected||r.classList.contains('book'))return;
+ const secs=[...r.children].filter(e=>e.tagName=='SECTION'&&e.classList.contains('rp'));
+ if(secs.length<2)return;
+ BK.r=r;BK.curEl=null;BK.total=0;BK.expect=0;BK.tt=null;clearTimeout(BK.t);
+ {const o=$('bknav');if(o)o.remove()}
+ r.classList.add('book');
+ const cv=secs[0];cv.classList.add('bkp','bkcover');
+ let toc=secs.slice(1).find(e=>e.querySelector('ol.toc'));
+ if(toc){const o=toc.querySelector('ol.toc');BK.tt=[...o.children].map(li=>li.textContent);o.className='';toc.classList.add('bkp','bktoc')}
+ else{toc=document.createElement('section');toc.className='rp bkp bktoc';toc.innerHTML='<h2>목차</h2><ol></ol>';cv.after(toc)}
+ const h=toc.querySelector('h2'),sub=document.createElement('p');sub.className='sub';sub.textContent='한 쪽씩 넘겨 보세요. 제목을 누르면 그 쪽으로 가요.';h.after(sub);
+ bkWire(r);
+}
 async function showReport(orderId,id){
  CURID=id;const p=PBY[id];
  page(mh('내 풀이')+`<div class="box"><h2>${p.title}</h2><p class="sub" id="lvs">풀이를 쓰고 있어요. 1~2분쯤 걸려요. 이 화면을 닫아도 다시 들어오면 이어서 볼 수 있어요.</p></div><div id="lvc"></div><div class="box" id="lvr" aria-live="polite"></div>`);
@@ -1337,6 +1495,10 @@ if(LIVE)liveInit();
 /* ===== 시험 운영판: 결제·로그인은 가짜, AI 버튼은 숨김, 검색에 안 잡히게 ===== */
 document.body.classList.add('noai');
 {const b=document.createElement('div');b.className='tbanner';b.setAttribute('role','note');b.textContent='시험 운영 중이에요 · 결제와 로그인은 가짜예요 (실제 돈이 나가지 않아요)';document.body.prepend(b)}
+
+/* 책 넘김: 프리미엄 리포트와 구매한 풀이 */
+{const b0=BIND['프리미엄 리포트'];BIND['프리미엄 리포트']=()=>{b0&&b0();try{bkStatic($('rep'))}catch(e){}}}
+{const r1=renderProd;renderProd=function(id){r1(id);try{const pb=$('pbody');if(pb)bkStatic(pb)}catch(e){}}}
 </script>
 </body>
 </html>
