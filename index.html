@@ -929,17 +929,17 @@ function pick(n){
  if(P){show(n);$('r').scrollIntoView()}else{$('f').scrollIntoView();$('d').focus&&$('d').focus()}
 }
 function add(box,cls,html,n){const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=()=>pick(n);$(box).append(b)}
-[['🏮','월하할매','연애·궁합·재회','연애'],['🧭','산신령','직업·시험','직업'],['🏡','삼신할매','결혼·부부·가족','결혼'],['💰','조왕할매','재물·사업','재물'],['⭐','칠성할배','새해·5년·종합',''+TY+'년'],['🧱','터주대감','이사·생활','생활']].forEach(([i,n,d,v])=>add('g','',face(n)+`<strong>${n}</strong>${d}`,v));
+[['🏮','월하할매','연애·궁합·재회','연애'],['🧭','청운 선비','직업·시험','직업'],['🏡','삼신할매','결혼·부부·가족','결혼'],['💰','조왕할매','재물·사업','재물'],['⭐','칠성할배','새해·5년·종합',''+TY+'년'],['🧱','터주대감','이사·생활','생활']].forEach(([i,n,d,v])=>add('g','',face(n)+`<strong>${n}</strong>${d}`,v));
 [['💞','내 인연 이야기','나는 어떤 사랑을 할까','연애'],['🌅',''+TY+' 신년운세','새해의 흐름 미리 보기',''+TY+'년'],['💼','일과 진로','내게 맞는 일은 무엇일까','취업·이직'],['🤝','우리 궁합','두 사람의 호흡 살펴보기','궁합']].forEach(([i,t,d,v])=>add('c','card',`<b>${i}</b><span>${t}<small>${d}</small></span>`,v));
 $('today').onclick=$('nt').onclick=()=>pick('오늘');
 $('ns').onclick=()=>pick('성격');
 $('nh').onclick=()=>{goHome();window.scrollTo(0,0)};
-function face(n){return `<i class="ph ph${['월하할매','산신령','삼신할매','조왕할매','칠성할배','터주대감','달무리할매'].indexOf(n)}"></i>`}
+function face(n){return `<i class="ph ph${['월하할매','청운 선비','삼신할매','조왕할매','칠성할배','터주대감','달무리할매'].indexOf(n)}"></i>`}
 function guide(n){
- const a=areaOf(n),w=['월하할매','조왕할매','산신령','터주대감','칠성할배'][a];
- return `<div class="talk">${face(w)}<p><b>${w}</b><br>${{'월하할매':'마음의 붉은 실, 천천히 짚어 드릴게요.','산신령':'한 걸음씩, 갈 길을 함께 살펴봐요.','삼신할매':'집안 식구들 이야기, 따뜻하게 들려드릴게요.','조왕할매':'돈이 모이고 새는 길, 알뜰하게 짚어 드릴게요.','칠성할배':'별빛 아래 앞으로의 흐름을 펼쳐 드릴게요.','터주대감':'집터를 지키는 마음으로 결정을 살펴 드릴게요.'}[w]}</p></div>`;
+ const a=areaOf(n),w=['월하할매','조왕할매','청운 선비','터주대감','칠성할배'][a];
+ return `<div class="talk">${face(w)}<p><b>${w}</b><br>${{'월하할매':'마음의 붉은 실, 천천히 짚어 드릴게요.','청운 선비':'한 걸음씩, 갈 길을 함께 살펴봐요.','삼신할매':'집안 식구들 이야기, 따뜻하게 들려드릴게요.','조왕할매':'돈이 모이고 새는 길, 알뜰하게 짚어 드릴게요.','칠성할배':'별빛 아래 앞으로의 흐름을 펼쳐 드릴게요.','터주대감':'집터를 지키는 마음으로 결정을 살펴 드릴게요.'}[w]}</p></div>`;
 }
-(function(){const nm=['월하할매','산신령','삼신할매','조왕할매','칠성할배','터주대감','달무리할매'],dm=['연애·궁합·재회','직업·시험','결혼·가정','재물·사업','새해·5년·종합','이사·생활','타로'],box=$('slides'),dots=$('dots');
+(function(){const nm=['월하할매','청운 선비','삼신할매','조왕할매','칠성할배','터주대감','달무리할매'],dm=['연애·궁합·재회','직업·시험','결혼·가정','재물·사업','새해·5년·종합','이사·생활','타로'],box=$('slides'),dots=$('dots');
 box.innerHTML=nm.map((n,i)=>`<div class="slide ph ph${i}${i?'':' on'}"></div>`).join('');
 dots.innerHTML=nm.map((n,i)=>`<i class="${i?'':'on'}"></i>`).join('');
 let k=0,tm=0;const show=i=>{k=i;Array.from(box.children).forEach((e,j)=>e.classList.toggle('on',j==i));Array.from(dots.children).forEach((e,j)=>e.classList.toggle('on',j==i));$('chip').textContent=nm[i]+' · '+dm[i]};
@@ -967,7 +967,7 @@ const promoOn=()=>kst(0)<=PROMO_END;
 const promoTxt=()=>{const [,m,d]=PROMO_END.split('-').map(Number);return `오픈 기념가 · ${m}월 ${d}일까지`};
 const TEACH={
  '월하할매':{k:0,role:'연애·궁합·재회 담당',line:'마음의 붉은 실이 어디로 이어졌는지, 달빛 아래서 천천히 짚어 드릴게요.',bio:'옛이야기 속에서 달빛 아래 붉은 실로 인연을 맺어 주던 월하노인에서 이름을 따온 선생님이에요. 연애, 썸, 궁합, 재회처럼 마음이 걸리는 이야기를 맡고 있어요.'},
- '산신령':{k:1,role:'직업·시험 담당',line:'산에 오르듯 한 걸음씩, 가야 할 길을 함께 살펴봐요.',bio:'옛이야기 속에서 산을 지키며 길을 일러 주던 산신령에서 이름을 따온 선생님이에요. 타고난 일의 방식, 이직과 취업, 시험을 앞둔 시기를 차분하게 풀어 드려요.'},
+ '청운 선비':{k:1,role:'직업·시험 담당',line:'붓을 들어 한 줄씩 써 내려가듯, 가야 할 길을 함께 살펴봐요.',bio:'높은 뜻을 이루려는 마음을 청운(靑雲)이라 하지요. 그 뜻을 품고 붓을 든 선비에서 이름을 따온 선생님이에요. 타고난 일의 방식, 이직과 취업, 시험을 앞둔 시기를 차분하게 풀어 드려요.'},
  '삼신할매':{k:2,role:'결혼·부부·가족 담당',line:'집안 식구들 이야기, 따뜻하게 들려드릴게요.',bio:'옛이야기 속에서 아이를 점지하고 집안을 돌보던 삼신할매에서 이름을 따온 선생님이에요. 결혼과 부부, 자녀와 가족 사이의 이야기를 맡고 있어요.'},
  '조왕할매':{k:3,role:'재물·사업 담당',line:'부엌 살림 꾸리듯, 돈이 모이고 새는 길을 알뜰하게 짚어 드릴게요.',bio:'옛이야기 속에서 부엌을 지키며 집안 살림을 돌보던 조왕신에서 이름을 따온 선생님이에요. 돈이 들어오고 나가는 길, 모으는 요령, 사업 감각을 맡고 있어요.'},
  '칠성할배':{k:4,role:'새해·5년·종합 담당',line:'북두칠성 아래, 한 해의 흐름과 앞으로의 길을 펼쳐 드릴게요.',bio:'옛이야기 속에서 북두칠성에 수명과 복을 빌던 칠성님에서 이름을 따온 선생님이에요. 새해의 흐름, 앞으로 5년, 내 사주를 한 권으로 엮은 종합 풀이를 맡고 있어요.'},
@@ -976,7 +976,7 @@ const TEACH={
 const CATS=[['love','戀','솔로·연애'],['match','合','궁합'],['reunion','緣','이별·재회'],['marry','婚','결혼·부부'],['wealth','財','금전·재물'],['career','業','직업·시험'],['exam','試','시험·취업'],['year','歲','새해·신년'],['family','子','자녀·가족'],['life','宅','이사·생활'],['book','卷','종합 한 권'],['free','福','무료운세'],['promo','慶','오픈 기념'],['hot','薦','인기 풀이']];
 const GRID=['wealth','love','year','promo','marry','reunion','family','hot','match','career','life','free'];
 const HOT=['prem','reunion','love','marriage','wealth','match'];
-const CATT={love:'월하할매',match:'월하할매',reunion:'월하할매',career:'산신령',exam:'산신령',marry:'삼신할매',family:'삼신할매',wealth:'조왕할매',year:'칠성할배',book:'칠성할배',life:'터주대감'};
+const CATT={love:'월하할매',match:'월하할매',reunion:'월하할매',career:'청운 선비',exam:'청운 선비',marry:'삼신할매',family:'삼신할매',wealth:'조왕할매',year:'칠성할배',book:'칠성할배',life:'터주대감'};
 const eunn=n=>{const c=n.charCodeAt(n.length-1)-0xAC00;return c>=0&&c%28?'은':'는'};
 const CATH=Object.fromEntries(CATS.map(c=>[c[0],c[1]])),CATN=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
 const mk=(id,t,c,title,sub,price,inc,desc,special)=>({id,t,c,title,sub,price,reg:Math.ceil(price/.75/1000)*1000-200,inc,desc,special});
@@ -985,8 +985,8 @@ const PRODUCTS=[
  mk('crush','월하할매','love','썸에서 연인으로 · 썸·짝사랑 풀이','다가가는 속도와 표현법, 좋은 날',9900,['썸','짝사랑','CH:7일 실천 계획','길일'],'마음이 애매한 사이에서 다가가는 속도와 표현 방법, 약속을 잡기 좋은 날을 짚어 드려요.'),
  mk('match','월하할매','match','마음이 닿는 궁합 풀이','잘 맞는 사람의 결과 맞춰 갈 점',12900,['CH:잘 맞는 사람','궁합','대인관계','CH:강점과 약점'],'내 사주가 편안해하는 사람의 결과 사람 사이에서 맞춰 갈 점을 살펴요. 상대 생일을 넣어 보는 궁합도 함께 열려요.'),
  mk('reunion','월하할매','reunion','다시, 그 사람 · 재회 풀이','헤어진 뒤의 마음과 새 출발 준비',14900,['재회','CH:재회와 새 출발','CH:연애 스타일','길일'],'헤어진 뒤의 마음, 다시 연락하기 전에 살필 것, 새 출발을 준비하는 법을 일곱 가지로 나눠 풀어 드려요. 상대의 마음을 대신 단정하지는 않아요.'),
- mk('career','산신령','career','산신령의 직업·적성 풀이','타고난 일의 방식과 맞는 분야',9900,['CH:일과 직업 적성','직업','취업·이직','CH:취업·이직과 시험'],'타고난 일의 방식과 맞는 분야, 이직과 취업에서 눈여겨볼 흐름을 정리해요.'),
- mk('exam','산신령','exam','합격의 문 · 시험·취업 풀이','공부 리듬과 보완할 기운',9900,['CH:취업·이직과 시험','시험','CH:오행 분포와 보완법','CH:7일 실천 계획'],'시험과 취업을 앞둔 시기의 공부 리듬, 보완할 기운, 이번 주에 해 볼 일을 알려 드려요.'),
+ mk('career','청운 선비','career','청운 선비의 직업·적성 풀이','타고난 일의 방식과 맞는 분야',9900,['CH:일과 직업 적성','직업','취업·이직','CH:취업·이직과 시험'],'타고난 일의 방식과 맞는 분야, 이직과 취업에서 눈여겨볼 흐름을 정리해요.'),
+ mk('exam','청운 선비','exam','합격의 문 · 시험·취업 풀이','공부 리듬과 보완할 기운',9900,['CH:취업·이직과 시험','시험','CH:오행 분포와 보완법','CH:7일 실천 계획'],'시험과 취업을 앞둔 시기의 공부 리듬, 보완할 기운, 이번 주에 해 볼 일을 알려 드려요.'),
  mk('year','칠성할배','year',''+TY+' 신년운세 총정리','한 해의 흐름과 달마다의 분위기',9900,['CH:'+TY+'년 총운',''+TY+'년','CH:'+TY+'년 월별 상세','CH:길일과 시간 활용'],''+TY+'년 한 해의 큰 흐름과 달마다의 분위기, 중요한 일을 잡기 좋은 날을 한눈에 봐요.'),
  mk('five','칠성할배','year','앞으로 5년 흐름 지도','해마다 달라지는 흐름과 준비할 것',12900,['CH:앞으로 5년 상세','5년 흐름','CH:기운의 분포(십신)','CH:강점과 약점'],'앞으로 5년, 해마다 달라지는 흐름과 준비할 것을 지도처럼 펼쳐 드려요.'),
  mk('prem','칠성할배','book','프리미엄 종합 사주 한 권','26챕터 · 표지와 목차 · PDF 저장',14900,[],'내 사주를 26개 챕터로 엮은 한 권이에요. 표지와 목차가 있고 PDF로 저장할 수 있어요.',true),
@@ -1100,7 +1100,7 @@ document.addEventListener('click',e=>{
 $('cg').innerHTML=GRID.map(id=>`<button type="button" ${id=='free'?'data-act="free"':`data-cat="${id}"`}><i>${CATH[id]}</i>${CATN[id]}</button>`).join('');
 $('feat').innerHTML=['prem','reunion','love','marriage'].map(id=>pitem(PBY[id])).join('');
 $('promoline').textContent=promoOn()?promoTxt():'';
-Array.from($('g').children).forEach((b,i)=>{b.setAttribute('data-teach',['월하할매','산신령','삼신할매','조왕할매','칠성할배','터주대감'][i]);b.onclick=null});
+Array.from($('g').children).forEach((b,i)=>{b.setAttribute('data-teach',['월하할매','청운 선비','삼신할매','조왕할매','칠성할배','터주대감'][i]);b.onclick=null});
 $('home').style.cursor='pointer';$('home').onclick=()=>{goHome();window.scrollTo(0,0)};
 
 /* ===== 귀인 (일간·월지 기준) ===== */
@@ -1281,7 +1281,7 @@ GRID.push('tarot','dream','nameq','star');
 const FREETAB={dream:'꿈해몽',nameq:'이름풀이',star:'별자리'};
 $('cg').innerHTML=GRID.map(id=>`<button type="button" ${id=='free'?'data-act="free"':FREETAB[id]?`data-act="wtab" data-t="${FREETAB[id]}"`:`data-cat="${id}"`}><i>${CATH[id]}</i>${CATN[id]}</button>`).join('');
 add('g','',face('달무리할매')+'<strong>달무리할매</strong>타로','타로');
-Array.from($('g').children).forEach((b,i)=>{b.setAttribute('data-teach',['월하할매','산신령','삼신할매','조왕할매','칠성할배','터주대감','달무리할매'][i]);b.onclick=null});
+Array.from($('g').children).forEach((b,i)=>{b.setAttribute('data-teach',['월하할매','청운 선비','삼신할매','조왕할매','칠성할배','터주대감','달무리할매'][i]);b.onclick=null});
 
 /* ===== 타로 카드 그림 (직접 그린 기호 도안) ===== */
 const ROM=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
